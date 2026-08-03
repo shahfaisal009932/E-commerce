@@ -1,0 +1,90 @@
+name: ecommerce_pro
+description: "A new Flutter project."
+
+publish_to: 'none' 
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.5
+#----------------[PACKAGES]-----------------
+dependencies:
+  flutter:
+    sdk: flutter
+
+  
+  cupertino_icons: ^1.0.8
+
+  #--------------[UTILITIES]----------------
+  flutter_native_splash: ^2.4.8
+  lottie: ^3.3.3
+  smooth_page_indicator: ^2.0.1
+  iconsax: ^0.0.8
+  carousel_slider: ^5.1.2
+  readmore: ^3.0.0
+  shimmer: ^3.0.0
+  image_picker: ^1.2.3
+  dio: ^5.11.0
+  crypto: ^3.0.7
+  cached_network_image: ^3.4.1
+  path_provider: ^2.1.6
+
+
+  #-------------[State Management]-----------
+  get: ^4.7.3
+  connectivity_plus: ^7.2.0
+  get_storage: ^2.1.1
+
+
+  #--------------Firebase
+  firebase_core: ^4.12.1
+  firebase_auth: ^6.5.6
+  cloud_firestore: ^6.7.1
+  google_sign_in: ^6.3.0
+
+
+
+
+#-------------------------------------------
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  
+  flutter_lints: ^6.0.0
+
+
+flutter:
+
+  uses-material-design: true
+
+  #-------------------[ASSETS]----------------
+  assets:
+    - assets/logo/
+    - assets/animations/
+    - assets/banners/
+    - assets/brands/
+    - assets/images/
+    - assets/products/
+    - assets/icons/categories/
+    - assets/icons/payment_methods/
+
+
+  #-------------------[fonts]----------------
+  fonts:
+    - family: 'Nunito'
+      fonts:
+        - asset: assets/fonts/Nunito-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Nunito-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Nunito-Italic.ttf
+          style: italic
+        - asset: assets/fonts/Nunito-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Nunito-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/Nunito-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Nunito-Bold.ttf
+          weight: 800

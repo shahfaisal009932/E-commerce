@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "639359725605",
+    "project_id": "shoppingapp-b9f53",
+    "storage_bucket": "shoppingapp-b9f53.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:639359725605:android:20457ce169e82bf4b18fcc",
+        "android_client_info": {
+          "package_name": "com.example.ecommerce_pro"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "639359725605-4qqhotcbb7pnjdvrvh2k9hnk39do7cm6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.ecommerce_pro",
+            "certificate_hash": "a0db81ca7d4b6c4fe920681b79fde1629d7d66a7"
+          }
+        },
+        {
+          "client_id": "639359725605-nnimges7kiiibp7p791i3bbfflqn6dr8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDhkoDQNfk64U1GFzpQtVGJgDN5FX5urJ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "639359725605-nnimges7kiiibp7p791i3bbfflqn6dr8.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "639359725605-k3tp8c3idbijsjfasscvtvqsu2fq9k4k.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.ecommercePro"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
