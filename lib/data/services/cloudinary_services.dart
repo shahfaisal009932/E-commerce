@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:ecommerce_pro/utils/constants/apis.dart';
-import 'package:ecommerce_pro/utils/constants/keys.dart';
+import 'package:ecommerce_pro/utils/constants/private_keys.dart';
 import 'package:get/get.dart';
 import 'package:dio/dio.dart' as dio;
 
@@ -16,10 +16,10 @@ class CloudinaryServices extends GetxController {
   /// [UploadImage] - Function to upload Image
   Future<dio.Response> uploadImage(File image, String folderName) async {
     try {
-      String api = UApiUrls.uploadApi(UKeys.cloudName);
+      String api = UApiUrls.uploadApi(PrivateKeys.cloudName);
       final formData = dio.FormData.fromMap({
-        'upload_preset': UKeys.uploadPreset,
-        'folder': UKeys.profileFolder,
+        'upload_preset': PrivateKeys.uploadPreset,
+        'folder': folderName,
         'file': await dio.MultipartFile.fromFile(
           image.path,
           filename: image.path.split('/').last,
@@ -36,16 +36,16 @@ class CloudinaryServices extends GetxController {
   /// [DeleteImage] - Function to delete Image
   Future<dio.Response> deleteImage(String publicId) async {
     try {
-      String api = UApiUrls.deleteApi(UKeys.cloudName);
+      String api = UApiUrls.deleteApi(PrivateKeys.cloudName);
 
       int timestamp = (DateTime.now().millisecondsSinceEpoch / 1000).round();
       String signatureBase =
-          'public_id=$publicId&timestamp=$timestamp${UKeys.apiSecret}';
+          'public_id=$publicId&timestamp=$timestamp${PrivateKeys.apiSecret}';
       String signature = sha1.convert(utf8.encode(signatureBase)).toString();
 
       final formData = dio.FormData.fromMap({
         'public_id': publicId,
-        'api_key': UKeys.apiKey,
+        'api_key': PrivateKeys.apiKey,
         'timestamp': timestamp,
         'signature': signature,
       });

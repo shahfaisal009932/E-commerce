@@ -6,6 +6,7 @@ import 'package:ecommerce_pro/features/shop/controllers/brand/brand_controller.d
 import 'package:ecommerce_pro/features/shop/controllers/category/category_controller.dart';
 import 'package:ecommerce_pro/features/shop/models/brand_model.dart';
 import 'package:ecommerce_pro/features/shop/screens/brands/all_brands.dart';
+import 'package:ecommerce_pro/features/shop/screens/brands/brand_products.dart';
 import 'package:ecommerce_pro/features/shop/screens/store/widgets/category_tab.dart';
 import 'package:ecommerce_pro/features/shop/screens/store/widgets/store_primary_header.dart';
 import 'package:ecommerce_pro/utils/constants/sizes.dart';
@@ -71,19 +72,26 @@ class StoreScreen extends StatelessWidget {
                                 return ListView.separated(
                                   separatorBuilder: (context, index) =>
                                       SizedBox(width: USizes.spaceBtwItems),
-
+                                  shrinkWrap: true,
+                                  itemCount:
+                                      brandController.featuredBrands.length,
+                                  scrollDirection: Axis.horizontal,
                                   itemBuilder: (context, index) {
                                     BrandModel brand =
                                         brandController.featuredBrands[index];
                                     return SizedBox(
                                       width: USizes.brandCardWidth,
-                                      child: UBrandCard(brand: brand),
+                                      child: UBrandCard(
+                                        brand: brand,
+                                        onTap: () => Get.to(
+                                          () => BrandProductsScreen(
+                                            title: brand.name,
+                                            brand: brand,
+                                          ),
+                                        ),
+                                      ),
                                     );
                                   },
-                                  itemCount:
-                                      brandController.featuredBrands.length,
-                                  scrollDirection: Axis.horizontal,
-                                  shrinkWrap: true,
                                 );
                               }),
                             ),
@@ -103,7 +111,7 @@ class StoreScreen extends StatelessWidget {
           },
           body: TabBarView(
             children: controller.featuredCategories
-                .map((category) => UCategoryTab())
+                .map((category) => UCategoryTab(category: category))
                 .toList(),
           ),
         ),

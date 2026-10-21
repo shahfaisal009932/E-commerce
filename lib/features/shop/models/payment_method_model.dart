@@ -1,4 +1,5 @@
-import '../../../utils/constants/enums.dart';
+
+import 'package:ecommerce_pro/utils/constants/enums.dart';
 
 class PaymentMethodModel {
   String name;

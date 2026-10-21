@@ -11,13 +11,13 @@ import 'package:ecommerce_pro/features/shop/screens/checkout/checkout.dart';
 import 'package:ecommerce_pro/features/shop/screens/order/order.dart';
 import 'package:ecommerce_pro/features/shop/screens/store/store.dart';
 import 'package:ecommerce_pro/features/shop/screens/wishlist/wishlist.dart';
-import 'package:ecommerce_pro/navigation_menu.dart';
+import 'package:ecommerce_pro/loading.dart';
 import 'package:ecommerce_pro/routes/routes.dart';
 import 'package:get/get.dart';
 
 class UAppRoutes {
   static final screens = [
-    GetPage(name: URoutes.home, page: () => const NavigationMenu()),
+    GetPage(name: URoutes.home, page: () => const LoadingScreen()),
     GetPage(name: URoutes.store, page: () => const StoreScreen()),
     GetPage(name: URoutes.wishlist, page: () => const WishlistScreen()),
     GetPage(name: URoutes.profile, page: () => const ProfileScreen()),

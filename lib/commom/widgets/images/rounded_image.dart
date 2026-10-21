@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce_pro/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
@@ -44,12 +45,12 @@ class URoundedImage extends StatelessWidget {
           borderRadius: applyImageRadius
               ? BorderRadius.circular(borderRadius)
               : BorderRadius.zero,
-          child: Image(
-            image: isNetworkImage
-                ? NetworkImage(imageUrl)
-                : AssetImage(imageUrl),
-            fit: fit,
-          ),
+          child: isNetworkImage
+              ? CachedNetworkImage(
+                  imageUrl: imageUrl,
+                  errorWidget: (context, url, error) => Icon(Icons.error),
+                )
+              : Image(image: AssetImage(imageUrl), fit: fit),
         ),
       ),
     );

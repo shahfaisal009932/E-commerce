@@ -1,17 +1,21 @@
 import 'package:ecommerce_pro/commom/style/padding.dart';
 import 'package:ecommerce_pro/commom/widgets/button/elevated_button.dart';
 import 'package:ecommerce_pro/commom/widgets/texts/section_heading.dart';
+import 'package:ecommerce_pro/features/shop/controllers/cart/cart_controller.dart';
+import 'package:ecommerce_pro/features/shop/models/product_model.dart';
 import 'package:ecommerce_pro/features/shop/screens/product_details/widgets/bottom_add_to_cart.dart';
 import 'package:ecommerce_pro/features/shop/screens/product_details/widgets/product_attributes.dart';
 import 'package:ecommerce_pro/features/shop/screens/product_details/widgets/product_meta_deta.dart';
 import 'package:ecommerce_pro/features/shop/screens/product_details/widgets/product_thumbnail_and_slider.dart';
+import 'package:ecommerce_pro/utils/constants/enums.dart';
 import 'package:ecommerce_pro/utils/constants/sizes.dart';
 
 import 'package:flutter/material.dart';
 import 'package:readmore/readmore.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
-  const ProductDetailsScreen({super.key});
+  const ProductDetailsScreen({super.key, required this.product});
+  final ProductModel product;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +25,7 @@ class ProductDetailsScreen extends StatelessWidget {
         child: Column(
           children: [
             /// -------------[Product Image with Slider]--------
-            UProductThumbnailAndSlider(),
+            UProductThumbnailAndSlider(product: product),
 
             /// --------------[Product Details]---------
             Padding(
@@ -29,15 +33,21 @@ class ProductDetailsScreen extends StatelessWidget {
               child: Column(
                 children: [
                   /// Price, Title, Stock And Brand
-                  UProductMetaData(),
+                  UProductMetaData(product: product),
                   SizedBox(height: USizes.spaceBtwSections),
 
                   /// Attributes
-                  UProductAttributes(),
-                  SizedBox(height: USizes.spaceBtwSections),
+                  if (product.productType ==
+                      ProductType.variable.toString()) ...[
+                    UProductAttributes(product: product),
+                    SizedBox(height: USizes.spaceBtwSections),
+                  ],
 
                   /// Checkout Button
-                  UElevatedButton(onPressed: () {}, child: Text("Checkout")),
+                  UElevatedButton(
+                    onPressed: () => CartController.instance.checkout(product),
+                    child: Text("Checkout"),
+                  ),
                   SizedBox(height: USizes.spaceBtwSections),
 
                   /// Description
@@ -47,7 +57,7 @@ class ProductDetailsScreen extends StatelessWidget {
                   ),
                   SizedBox(height: USizes.spaceBtwItems),
                   ReadMoreText(
-                    "This is a product of iPhone 14 with 512 GB, That is launched on May 2023, that is cheap as compare to other model of iPhone,Multiple colors And Storage capacity are available as like Colors- White, Black, Blue, Green, Pink,etc, & Storage- 128GB, 512GB  ",
+                    product.description ?? '',
                     trimLines: 2,
                     trimMode: TrimMode.Line,
                     trimCollapsedText: "show more",
@@ -70,7 +80,7 @@ class ProductDetailsScreen extends StatelessWidget {
       ),
 
       /// -------------[Botton Navigation]---------------
-      bottomNavigationBar: UBottomAddToCart(),
+      bottomNavigationBar: UBottomAddToCart(product: product),
     );
   }
 }

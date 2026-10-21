@@ -1,5 +1,7 @@
 import 'package:ecommerce_pro/data/repositories/brand/brand_repository.dart';
+import 'package:ecommerce_pro/data/repositories/product/product_repository.dart';
 import 'package:ecommerce_pro/features/shop/models/brand_model.dart';
+import 'package:ecommerce_pro/features/shop/models/product_model.dart';
 import 'package:ecommerce_pro/utils/popups/snackbar_helpers.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/state_manager.dart';
@@ -34,6 +36,32 @@ class BrandController extends GetxController {
       USnackBarHelpers.errorSnackBar(title: "Failed!", message: e.toString());
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  // Get Brand Products
+  Future<List<ProductModel>> getBrandProducts(
+    String brandId, {
+    int limit = -1,
+  }) async {
+    try {
+      // ignore: non_constant_identifier_names
+      List<ProductModel> Products = await ProductRepository.instance
+          .getProductsForBrand(brandId: brandId, limit: limit);
+      return Products;
+    } catch (e) {
+      USnackBarHelpers.errorSnackBar(title: "Failed!", message: e.toString());
+      return [];
+    }
+  }
+
+  Future<List<BrandModel>> getBrandsForCategory(String categoryId) async {
+    try {
+      final brands = await _repository.fetchBrandsForCategory(categoryId);
+      return brands;
+    } catch (e) {
+      USnackBarHelpers.errorSnackBar(title: "Failed!", message: e.toString());
+      return [];
     }
   }
 }

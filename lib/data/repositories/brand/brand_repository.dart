@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:ecommerce_pro/data/services/cloudinary_services.dart';
+import 'package:ecommerce_pro/features/shop/models/brand_category_model.dart';
 import 'package:ecommerce_pro/features/shop/models/brand_model.dart';
 import 'package:ecommerce_pro/utils/constants/keys.dart';
 import 'package:ecommerce_pro/utils/exceptions/firebase_exceptions.dart';
@@ -41,7 +42,7 @@ class BrandRepository extends GetxController {
             .collection(UKeys.brandsCollection)
             .doc(brand.id)
             .set(brand.toJson());
-        print('Brand ${brand.name} uploaded Successfully');
+        // print('Brand ${brand.name} uploaded Successfully');
       }
     } on FirebaseException catch (e) {
       throw UFirebaseException(e.code).message;
@@ -65,6 +66,41 @@ class BrandRepository extends GetxController {
         return brands;
       }
       return [];
+    } on FirebaseException catch (e) {
+      throw UFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw UFormatException();
+    } on PlatformException catch (e) {
+      throw UPlatformException(e.code).message;
+    } catch (e) {
+      throw 'Something went wrong, Please try again';
+    }
+  }
+
+  /// [fetch] - Function to get category specific brands
+  Future<List<BrandModel>> fetchBrandsForCategory(String categoryId) async {
+    try {
+      final brandCategoryQuery = await _db
+          .collection(UKeys.brandCategoryCollection)
+          .where('categoryId', isEqualTo: categoryId)
+          .get();
+      List<BrandCategoryModel> brandCategories = brandCategoryQuery.docs
+          .map((doc) => BrandCategoryModel.fromSnapshot(doc))
+          .toList();
+      List<String> brandIds = brandCategories
+          // ignore: non_constant_identifier_names
+          .map((BrandCategory) => BrandCategory.brandId)
+          .toList();
+
+      final brandQuery = await _db
+          .collection(UKeys.brandsCollection)
+          .where(FieldPath.documentId, whereIn: brandIds)
+          .limit(2)
+          .get();
+      List<BrandModel> brands = brandQuery.docs
+          .map((doc) => BrandModel.fromSnapshot(doc))
+          .toList();
+      return brands;
     } on FirebaseException catch (e) {
       throw UFirebaseException(e.code).message;
     } on FormatException catch (_) {

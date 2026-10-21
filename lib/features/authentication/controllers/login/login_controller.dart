@@ -1,6 +1,7 @@
 import 'package:ecommerce_pro/data/repositories/authentication_repository.dart';
 import 'package:ecommerce_pro/features/personalization/controllers/user_controller.dart';
 import 'package:ecommerce_pro/utils/constants/keys.dart';
+import 'package:ecommerce_pro/utils/constants/private_keys.dart';
 import 'package:ecommerce_pro/utils/helper/network_manager.dart';
 import 'package:ecommerce_pro/utils/popups/full_screen_loader.dart';
 import 'package:ecommerce_pro/utils/popups/snackbar_helpers.dart';
@@ -13,7 +14,7 @@ class LoginController extends GetxController {
   static LoginController get instance => Get.find();
 
   /// Variables
-  final _userController = Get.put(UserController());
+
   final email = TextEditingController();
   final password = TextEditingController();
   RxBool isPasswordVisible = false.obs;
@@ -24,7 +25,7 @@ class LoginController extends GetxController {
   @override
   void onInit() {
     email.text = localStorage.read(UKeys.rememberMeEmail) ?? "";
-    password.text = localStorage.read(UKeys.rememberMePassword) ?? "";
+    password.text = localStorage.read(PrivateKeys.rememberMePassword) ?? "";
 
     super.onInit();
   }
@@ -52,7 +53,10 @@ class LoginController extends GetxController {
       // Save Data if remember me is checked
       if (rememberMe.value) {
         localStorage.write(UKeys.rememberMeEmail, email.text.trim());
-        localStorage.write(UKeys.rememberMePassword, password.text.trim());
+        localStorage.write(
+          PrivateKeys.rememberMePassword,
+          password.text.trim(),
+        );
       }
 
       // Login User with Email and Password
@@ -94,7 +98,7 @@ class LoginController extends GetxController {
           .signInWithGoogle();
 
       // Save User Record
-      await _userController.saveUserRecord(userCredential);
+      await Get.put(UserController()).saveUserRecord(userCredential);
 
       // Stop Loading
       UFullScreenLoader.stopLoading();

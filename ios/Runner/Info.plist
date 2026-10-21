@@ -2,6 +2,18 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 	<dict>
+    
+	<!-- Internet Permission -->
+	<key>NSAppTransportSecurity</key>
+    <dict>
+	    <key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+    
+	<!-- Image Pick From Photo -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>This app needs access to your photo gallery to let you choose images.</string>
+
 		<key>CADisableMinimumFrameDurationOnPhone</key>
 		<true/>
 		<key>CFBundleDevelopmentRegion</key>
@@ -68,5 +80,22 @@
 		</array>
 		<key>UIStatusBarHidden</key>
 		<false/>
+
+		<key>CFBundleURLTypes</key>
+		<array>
+		  <dict>
+		    <key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+			  <string>com.googleusercontent.apps.639359725605-k3tp8c3idbijsjfasscvtvqsu2fq9k4k</string>
+			</array>
+		  </dict>
+		</array>
+
+        <key>NSCameraUsageDescription</key>
+        <string>Scan your card to add it automatically</string>
+        <key>NSCameraUsageDescription</key>
+        <string>To scan cards</string>
 	</dict>
 </plist>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>639359725605-k3tp8c3idbijsjfasscvtvqsu2fq9k4k.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.639359725605-k3tp8c3idbijsjfasscvtvqsu2fq9k4k</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>639359725605-4qqhotcbb7pnjdvrvh2k9hnk39do7cm6.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyAYWgJyA5JC2_haBbVbgo-dbgTUfHYlrNE</string>
+	<key>GCM_SENDER_ID</key>
+	<string>639359725605</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.example.ecommercePro</string>
+	<key>PROJECT_ID</key>
+	<string>shoppingapp-b9f53</string>
+	<key>STORAGE_BUCKET</key>
+	<string>shoppingapp-b9f53.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:639359725605:ios:4b31f829248c53b2b18fcc</string>
+</dict>
+</plist>

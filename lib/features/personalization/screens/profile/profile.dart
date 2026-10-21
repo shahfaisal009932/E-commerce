@@ -4,6 +4,7 @@ import 'package:ecommerce_pro/features/personalization/screens/address/address.d
 import 'package:ecommerce_pro/features/personalization/screens/profile/widgets/profile_primary_header.dart';
 import 'package:ecommerce_pro/features/personalization/screens/profile/widgets/settings_menu_tile.dart';
 import 'package:ecommerce_pro/features/personalization/screens/profile/widgets/user_profile_tile.dart';
+import 'package:ecommerce_pro/features/shop/screens/cart/cart.dart';
 import 'package:ecommerce_pro/features/shop/screens/order/order.dart';
 
 import 'package:ecommerce_pro/utils/constants/sizes.dart';
@@ -48,7 +49,7 @@ class ProfileScreen extends StatelessWidget {
                     title: 'My Cart',
                     subTitle: 'Add, remove products and move to checkout',
                     icon: Iconsax.shopping_cart,
-                    onTap: () {},
+                    onTap: () => Get.to(() => CartScreen()),
                   ),
                   SettingsMenuTile(
                     title: 'My Orders',

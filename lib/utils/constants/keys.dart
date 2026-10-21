@@ -13,14 +13,6 @@ class UKeys {
   static const String promoCodesCollection = 'PromoCodes';
 
   static const String rememberMeEmail = 'rememberEmail';
-  static const String rememberMePassword = 'rememberPassword';
-
-  static const String cloudName = 'smhzajih'; //smhzajih
-  static const String uploadPreset = 'upload_image';
-  static const String profileFolder = 'Profile Pictures';
-  static const String apiKey = '198717841918971'; // YOUR_API_KEY
-  static const String apiSecret =
-      'bblX9xj_0EC5DeyW0b1_jtVl1Jw'; // YOUR_API_SECRET
 
   static const String categoryFolder = 'Category Pictures';
   static const String bannersFolder = 'Banners Images';
@@ -29,6 +21,6 @@ class UKeys {
 
   static const String cartItemsKey = 'cartItems';
   static const String productId = 'productId';
-  static const String stripeSecretKey = 'sk_test_YOUR_KEY';
-  static const String stripePublishableKey = 'pk_test_YOUR_KEY';
+  static const String profileFolder = 'Profile Pictures';
+ 
 }

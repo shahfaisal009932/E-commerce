@@ -36,7 +36,7 @@ class UAppBar extends StatelessWidget implements PreferredSizeWidget {
                 onPressed: Get.back,
                 icon: Icon(
                   Iconsax.arrow_left,
-                  color: dark ? UColors.light : UColors.dark,
+                  color: dark ? UColors.white : UColors.dark,
                 ),
               )
             : leadingIcon != null

@@ -35,15 +35,22 @@ class AuthenticationRepository extends GetxController {
     // Get.put(CategoryRepository()).uploadCategory(UDummyData.categories);
     // Get.put(BannerRepository()).uploadBanner(UDummyData.banner);
     // Get.put(BrandRepository().uploadBrands(UDummyData.brands));
+    // Get.put(ProductRepository()).uploadProducts(UDummyData.products);
+    // Get.put(CategoryRepository()).uploadBrandCategory(UDummyData.brandCategory);
+    // Get.put(CategoryRepository()).uploadProductCategory(UDummyData.productCategory);
+    // Get.put(PromoCodeRepository()).uploadPromoCodes(UDummyData.promoCodes);
   }
 
-  void screenRedirect() {
+  Future<void> screenRedirect() async {
     final user = _auth.currentUser;
     if (user != null) {
       // Check if user is verified
       if (user.emailVerified) {
         // if Verified, go to navigation menu
         Get.offAll(() => NavigationMenu());
+
+        // Initialize user specific space
+        await GetStorage.init(user.uid);
       } else {
         // if not verified, go to verify email screen
         Get.offAll(() => VerifyEmailScreen(email: user.email));
@@ -54,8 +61,8 @@ class AuthenticationRepository extends GetxController {
 
       // Check if user is first time
       localStorage.read('isFirstTime') != true
-          ? Get.to(() => LoginScreen())
-          : Get.to(() => OnboardingScreen());
+          ? Get.offAll(() => LoginScreen())
+          : Get.offAll(() => OnboardingScreen());
     }
   }
 
